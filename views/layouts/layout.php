@@ -28,8 +28,8 @@ $debugbar["messages"]->addMessage("hello world!");
 		<link rel="stylesheet" href="public/adminlte/plugins/fontawesome-free/css/all.min.css">
 		<!-- Daterange Picker -->
 		<link rel="stylesheet" href="public/adminlte/plugins/daterangepicker/daterangepicker.css">
-		<!-- iCheck -->
-		<link rel="stylesheet" href="public/plugins/icheck-1.0.3/skins/all.css">
+		<!-- iCheck for checkboxes and radio inputs -->
+  		<link rel="stylesheet" href="public/adminlte/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
 		<!-- DataTables -->
 		<link rel="stylesheet" href="public/adminlte/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
 		<link rel="stylesheet" href="public/adminlte/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
@@ -55,8 +55,6 @@ $debugbar["messages"]->addMessage("hello world!");
 		<script src="public/adminlte/dist/js/adminlte.min.js"></script>
 		<!-- Sweet Alert 2 -->
 		<script src="node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
-		<!-- iCheck 1.0.3 -->
-		<script src="public/plugins/icheck-1.0.3/icheck.min.js"></script>
 		<!-- JQuery Number 2.1.6 -->
 		<script src="public/plugins/jquery-number/jquery.number.min.js"></script>
 		<!-- ChartJS -->
@@ -144,13 +142,6 @@ $debugbar["messages"]->addMessage("hello world!");
 			$(document).ready(function() {
 				//Initialize Select2 Elements
 				$('.select2').select2()
-
-				// Inicializar iCheck
-				$('input[type=radio],input[type=checkbox]').iCheck({
-					checkboxClass: 'icheckbox_minimal-blue',
-					radioClass: 'iradio_minimal-blue',
-					increaseArea: '20%' // optional
-				});
 
 				// Inicializar Inputmask
 				$(":input").inputmask();
