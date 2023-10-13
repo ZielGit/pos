@@ -133,7 +133,7 @@ $debugbar["messages"]->addMessage("hello world!");
 		<!-- /.control-sidebar -->
 
 		<!-- Mis Script -->
-		<script src="public/dist/js/script.js"></script>
+		<script src="public/js/script.js"></script>
 		<script src="public/js/usuarios.js"></script>
 		<script src="public/js/categorias.js"></script>
 		<script src="public/js/productos.js"></script>
