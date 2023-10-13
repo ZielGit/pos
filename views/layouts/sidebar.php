@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a class="brand-link">
-        <img src="public/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+        <img src="public/adminlte/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
         <span class="brand-text font-weight-light">AdminLTE 3</span>
     </a>
 
@@ -14,7 +14,7 @@
                     if ($_SESSION["foto"] != "") {
                         echo '<img src="'.$_SESSION["foto"].'" class="img-circle elevation-2" alt="User Image">';
                     } else {
-                        echo '<img src="public/dist/img/avatar5.png" class="img-circle elevation-2" alt="User Image">';
+                        echo '<img src="public/adminlte/dist/img/avatar5.png" class="img-circle elevation-2" alt="User Image">';
                     }
                 ?>
             </div>
