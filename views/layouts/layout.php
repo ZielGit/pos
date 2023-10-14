@@ -73,7 +73,7 @@ $debugbar["messages"]->addMessage("hello world!");
 		<script src="public/adminlte/plugins/datatables-buttons/js/buttons.print.min.js"></script>
 		<script src="public/adminlte/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 		<!-- JsBarcode 3.11.5 -->
-		<script src="public/plugins/JsBarcode/JsBarcode.all.min.js"></script>
+		<script src="node_modules/jsbarcode/dist/JsBarcode.all.min.js"></script>
 
 		<?php echo $debugbarRenderer->renderHead() ?>
 	</head>

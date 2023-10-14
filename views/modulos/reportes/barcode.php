@@ -24,13 +24,13 @@
     <title>Barcode</title>
 
     <!-- Theme style -->
-    <link rel="stylesheet" href="../../../public/dist/css/adminlte.css">
+    <link rel="stylesheet" href="../../../public/adminlte/dist/css/adminlte.css">
 
     <!-- Plugins -->
     <!-- jQuery -->
-    <script src="../../../public/plugins/jquery/jquery.min.js"></script>
+    <script src="../../../public/adminlte/plugins/jquery/jquery.min.js"></script>
     <!-- JsBarcode 3.11.5 -->
-    <script src="../../../public/plugins/JsBarcode/JsBarcode.all.min.js"></script>
+    <script src="../../../node_modules/jsbarcode/dist/JsBarcode.all.min.js"></script>
     <!-- jquery print -->
     <script src="../../../public/plugins/jquery-print/JQuery.print.min.js"></script>
 </head>
@@ -159,12 +159,11 @@
     </div>
     <script>
         JsBarcode("#barcode", "<?php print_r($factura->codigo); ?>", {
-                
             displayValue: true,
             lineColor: "#24292e",
             width:2,
             height:40,
-            fontSize: 20					
+            fontSize: 20
         });
 
         $("#btnImprimir").on("click", function () {

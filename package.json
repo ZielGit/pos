@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "jquery": "^3.7.1",
+    "jsbarcode": "^3.11.5",
     "select2": "^4.1.0-rc.0",
     "sweetalert2": "^11.7.31"
   }
