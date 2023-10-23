@@ -28,11 +28,11 @@
 
     <!-- Plugins -->
     <!-- jQuery -->
-    <script src="../../../public/adminlte/plugins/jquery/jquery.min.js"></script>
+    <script src="../../../node_modules/jquery/dist/jquery.min.js"></script>
     <!-- JsBarcode 3.11.5 -->
     <script src="../../../node_modules/jsbarcode/dist/JsBarcode.all.min.js"></script>
     <!-- jquery print -->
-    <script src="../../../public/plugins/jquery-print/JQuery.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.print/1.6.2/jQuery.print.min.js" integrity="sha512-t3XNbzH2GEXeT9juLjifw/5ejswnjWWMMDxsdCg4+MmvrM+MwqGhxlWeFJ53xN/SBHPDnW0gXYvBx/afZZfGMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
     <div class="container">
