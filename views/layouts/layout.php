@@ -55,8 +55,8 @@ $debugbar["messages"]->addMessage("hello world!");
 		<script src="public/adminlte/dist/js/adminlte.min.js"></script>
 		<!-- Sweet Alert 2 -->
 		<script src="node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
-		<!-- JQuery Number 2.1.6 -->
-		<script src="public/plugins/jquery-number/jquery.number.min.js"></script>
+		<!-- JQuery Number -->
+		<script src="https://cdn.jsdelivr.net/npm/jquery-number@2.1.6/jquery.number.min.js"></script>
 		<!-- ChartJS -->
 		<script src="public/adminlte/plugins/chart.js/Chart.min.js"></script>
 		<!-- DataTables  & Plugins -->
@@ -136,8 +136,6 @@ $debugbar["messages"]->addMessage("hello world!");
 		<script src="public/js/categorias.js"></script>
 		<script src="public/js/productos.js"></script>
 		<script src="public/js/clientes.js"></script>
-		<!-- <script src="public/js/ventas.js"></script> -->
-		<!-- <script src="public/js/reportes.js"></script> -->
 		<script>
 			$(document).ready(function() {
 				//Initialize Select2 Elements
