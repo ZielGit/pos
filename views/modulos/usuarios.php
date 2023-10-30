@@ -137,7 +137,7 @@
             <div class="panel">Subir Foto</div>
             <input type="file" class="nuevaFoto" name="nuevaFoto">
             <p class="help-block">Peso máximo de la foto 200MB</p>
-            <img class="img-thumbnail previsualizar" src="public/dist/img/avatar5.png" alt="" width="100px">
+            <img class="img-thumbnail previsualizar" src="public/adminlte/dist/img/avatar5.png" alt="" width="100px">
           </div>
         </div>
         <div class="modal-footer justify-content-between">
@@ -206,7 +206,7 @@
             <div class="panel">Subir Foto</div>
             <input type="file" class="nuevaFoto" name="editarFoto">
             <p class="help-block">Peso máximo de la foto 2MB</p>
-            <img class="img-thumbnail previsualizar" src="public/dist/img/avatar5.png" alt="" width="100px">
+            <img class="img-thumbnail previsualizar" src="public/adminlte/dist/img/avatar5.png" alt="" width="100px">
             <input type="hidden" name="fotoActual" id="fotoActual">
           </div>
         </div>
