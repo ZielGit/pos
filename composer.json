@@ -3,5 +3,8 @@
     "type": "project",
     "require-dev": {
         "maximebf/debugbar": "^1.19"
+    },
+    "require": {
+        "tecnickcom/tcpdf": "6.4.4"
     }
 }
