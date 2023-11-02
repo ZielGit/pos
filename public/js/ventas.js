@@ -1,11 +1,3 @@
-// Cargar la tabla con ajax
-// $.ajax({
-//     url:"ajax/datatable-ventas.ajax.php",
-//     success: function (respuesta) {
-//         console.log("respuesta", respuesta);
-//     }
-// })
-
 // Variable local storage
 if (localStorage.getItem("capturarRango") != null) {
     $("#daterange-btn").html(localStorage.getItem("capturarRango"));
@@ -13,10 +5,10 @@ if (localStorage.getItem("capturarRango") != null) {
     $("#daterange-btn").html('<i class="far fa-calendar-alt"></i> Rango de fecha');
 }
 
-$('.tablaVentas').DataTable({
+$('.tablaProductosVenta').DataTable({
     responsive: true,
     autoWidth: false,
-    "ajax": "ajax/datatable-ventas.ajax.php",
+    "ajax": "ajax/datatable-productos-venta.ajax.php",
     "deferRender": true,
 	"retrieve": true,
 	"processing": true,
@@ -47,7 +39,7 @@ $('.tablaVentas').DataTable({
 });
 
 // Agregando productos a la venta desde la tabla
-$(".tablaVentas tbody").on("click", "button.agregarProducto", function(){
+$(".tablaProductosVenta tbody").on("click", "button.agregarProducto", function(){
     var idProducto = $(this).attr("idProducto");
 	$(this).removeClass("btn-primary agregarProducto");
 	$(this).addClass("btn-default");
@@ -115,7 +107,7 @@ $(".tablaVentas tbody").on("click", "button.agregarProducto", function(){
 });
 
 // Cuando cargue la tabla cada vez que cambies los datos a mostrar
-$(".tablaVentas").on("draw.dt", function(){
+$(".tablaProductosVenta").on("draw.dt", function(){
 	if(localStorage.getItem("quitarProducto") != null){
 		var listaIdProductos = JSON.parse(localStorage.getItem("quitarProducto"));
 		for(var i = 0; i < listaIdProductos.length; i++){
@@ -423,7 +415,7 @@ function quitarAgregarProducto(){
 	//Capturamos todos los id de productos que fueron elegidos en la venta
 	var idProductos = $(".quitarProducto");
 	//Capturamos todos los botones de agregar que aparecen en la tabla
-	var botonesTabla = $(".tablaVentas tbody button.agregarProducto");
+	var botonesTabla = $(".tablaProductosVenta tbody button.agregarProducto");
 	//Recorremos en un ciclo para obtener los diferentes idProductos que fueron agregados a la venta
 	for(var i = 0; i < idProductos.length; i++){
 		//Capturamos los Id de los productos agregados a la venta
@@ -439,7 +431,7 @@ function quitarAgregarProducto(){
 }
 
 // Cada vez que cargue la tabla cuando navegamos en ella ejecutar la función
-$('.tablaVentas').on( 'draw.dt', function(){
+$('.tablaProductosVenta').on( 'draw.dt', function(){
 	quitarAgregarProducto();
 })
 

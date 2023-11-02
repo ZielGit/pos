@@ -170,7 +170,7 @@
               <div class="card-header">
               </div>
               <div class="card-body pad table-responsive">
-                <table class="table table-bordered table-striped tablaVentas">
+                <table class="table table-bordered table-striped tablaProductosVenta">
                   <thead>
                     <tr>
                       <th>#</th>

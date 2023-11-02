@@ -3,10 +3,10 @@
 require_once "../controllers/ProductController.php";
 require_once "../models/Product.php";
 
-class TablaProductosVentas{
+class TablaProductosVenta{
     
     // Mostrar la tabla productos
-    public function mostrarTablaProductosVentas(){
+    public function mostrarTablaProductosVenta(){
         $item = null;
     	$valor = null;
         $orden = "id";
@@ -51,5 +51,5 @@ class TablaProductosVentas{
 }
 
 // Activar Tabla Productos
-$activarProductosVentas = new TablaProductosVentas();
-$activarProductosVentas -> mostrarTablaProductosVentas();
+$activarProductosVenta = new TablaProductosVenta();
+$activarProductosVenta -> mostrarTablaProductosVenta();
