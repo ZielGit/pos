@@ -465,7 +465,7 @@ $(".tablas").on("click", ".btnEliminarVenta", function(){
 // Imprimir Factura
 $(".tablas").on("click", ".btnImprimirFactura", function(){
     var codigoVenta = $(this).attr("codigoVenta");
-	window.open("public/plugins/tcpdf/examples/factura.php?codigo="+codigoVenta, "_blank");
+	window.open("views/modulos/reportes/factura.php?codigo="+codigoVenta, "_blank");
 })
 
 
