@@ -286,21 +286,21 @@ class SaleController{
 			header('Content-Description: File Transfer');
 			header('Last-Modified: '.date('D, d M Y H:i:s'));
 			header("Pragma: public"); 
-			header('Content-Disposition:; filename="'.$Name.'"');
+			header('Content-Disposition: attachment; filename="' . $Name . '"');
 			header("Content-Transfer-Encoding: binary");
 			echo utf8_decode(
-				"<table border='0'> 
+				"<table border='0'>
 				<tr> 
-				<td style='font-weight:bold; border:1px solid #eee;'>CÓDIGO</td> 
+				<td style='font-weight:bold; border:1px solid #eee;'>CÓDIGO</td>
 				<td style='font-weight:bold; border:1px solid #eee;'>CLIENTE</td>
 				<td style='font-weight:bold; border:1px solid #eee;'>VENDEDOR</td>
 				<td style='font-weight:bold; border:1px solid #eee;'>CANTIDAD</td>
 				<td style='font-weight:bold; border:1px solid #eee;'>PRODUCTOS</td>
 				<td style='font-weight:bold; border:1px solid #eee;'>IMPUESTO</td>
-				<td style='font-weight:bold; border:1px solid #eee;'>NETO</td>		
-				<td style='font-weight:bold; border:1px solid #eee;'>TOTAL</td>		
-				<td style='font-weight:bold; border:1px solid #eee;'>METODO DE PAGO</td	
-				<td style='font-weight:bold; border:1px solid #eee;'>FECHA</td>		
+				<td style='font-weight:bold; border:1px solid #eee;'>NETO</td>
+				<td style='font-weight:bold; border:1px solid #eee;'>TOTAL</td>
+				<td style='font-weight:bold; border:1px solid #eee;'>METODO DE PAGO</td>
+				<td style='font-weight:bold; border:1px solid #eee;'>FECHA</td>
 				</tr>"
 			);
 			foreach ($ventas as $row => $item){
@@ -324,10 +324,10 @@ class SaleController{
 		 		echo utf8_decode(
 					"</td>
 					<td style='border:1px solid #eee;'>$ ".number_format($item["impuesto"],2)."</td>
-					<td style='border:1px solid #eee;'>$ ".number_format($item["neto"],2)."</td>	
+					<td style='border:1px solid #eee;'>$ ".number_format($item["neto"],2)."</td>
 					<td style='border:1px solid #eee;'>$ ".number_format($item["total"],2)."</td>
 					<td style='border:1px solid #eee;'>".$item["metodo_pago"]."</td>
-					<td style='border:1px solid #eee;'>".substr($item["fecha"],0,10)."</td>		
+					<td style='border:1px solid #eee;'>".substr($item["fecha"],0,10)."</td>
 		 			</tr>"
 				);
 			}

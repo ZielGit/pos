@@ -231,7 +231,7 @@ class UserController{
             $datos = $_GET["idUsuario"];
             if ($_GET["fotoUsuario"] != "") {
                 unlink($_GET["fotoUsuario"]);
-                rmdir('vistas/img/usuarios'.$_GET["usuario"]);
+                rmdir('public/img/users/'.$_GET["usuario"]);
             }
             $respuesta = User::BorrarUsuario($tabla, $datos);
             if ($respuesta == "ok") {
