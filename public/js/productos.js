@@ -114,40 +114,22 @@ $(".tablaProductos tbody").on("click", "button.btnImprimir", function(){
 	window.open("views/modulos/reportes/barcode.php?codigo="+codigo);
 })
 
-// Agregando precio venta
-$("#nuevoPrecioCompra, #editarPrecioCompra").change(function(){
-	if($(".porcentaje").prop("checked")){
-		var valorPorcentaje = $(".nuevoPorcentaje").val();
-		var porcentaje = Number(($("#nuevoPrecioCompra").val()*valorPorcentaje/100))+Number($("#nuevoPrecioCompra").val());
-        var editarPorcentaje = Number(($("#editarPrecioCompra").val()*valorPorcentaje/100))+Number($("#editarPrecioCompra").val());
-		$("#nuevoPrecioVenta").val(porcentaje);
-		$("#nuevoPrecioVenta").prop("readonly",true);
-        $("#editarPrecioVenta").val(editarPorcentaje);
-		$("#editarPrecioVenta").prop("readonly",true);
+// Precio de venta según porcentaje (cada modal trabaja solo con sus propios campos)
+function calcularPrecioVenta(formulario){
+	var usarPorcentaje = formulario.find(".porcentaje").prop("checked");
+	var precioVenta = formulario.find("#nuevoPrecioVenta, #editarPrecioVenta");
+	var precioCompra = formulario.find("#nuevoPrecioCompra, #editarPrecioCompra").val();
+
+	precioVenta.prop("readonly", usarPorcentaje);
+
+	if(usarPorcentaje && precioCompra !== ""){
+		var valorPorcentaje = Number(formulario.find(".nuevoPorcentaje").val());
+		precioVenta.val(Number(precioCompra) + Number(precioCompra) * valorPorcentaje / 100);
 	}
-})
+}
 
-// Cambio porcentaje
-$(".nuevoPorcentaje").change(function(){
-	if($(".porcentaje").prop("checked")){
-		var valorPorcentaje = $(this).val();
-		var porcentaje = Number(($("#nuevoPrecioCompra").val()*valorPorcentaje/100))+Number($("#nuevoPrecioCompra").val());
-        var editarPorcentaje = Number(($("#editarPrecioCompra").val()*valorPorcentaje/100))+Number($("#editarPrecioCompra").val());
-		$("#nuevoPrecioVenta").val(porcentaje);
-		$("#nuevoPrecioVenta").prop("readonly",true);
-        $("#editarPrecioVenta").val(editarPorcentaje);
-		$("#editarPrecioVenta").prop("readonly",true);
-	}
-})
-
-$(".porcentaje").on("ifUnchecked",function(){
-	$("#nuevoPrecioVenta").prop("readonly",false);
-    $("#editarPrecioVenta").prop("readonly",false);
-})
-
-$(".porcentaje").on("ifChecked",function(){
-	$("#nuevoPrecioVenta").prop("readonly",true);
-    $("#editarPrecioVenta").prop("readonly",true);
+$("#nuevoPrecioCompra, #editarPrecioCompra, .nuevoPorcentaje, .porcentaje").on("change", function(){
+	calcularPrecioVenta($(this).closest("form"));
 })
 
 // Subir imagen producto

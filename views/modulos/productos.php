@@ -143,14 +143,14 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <div class="icheck-primary d-inline">
-                      <input type="checkbox" class="porcentaje" id="checkboxPorcentaje" checked>
-                      <label for="checkboxPorcentaje">
+                      <input type="checkbox" class="porcentaje" id="nuevoCheckboxPorcentaje" checked>
+                      <label for="nuevoCheckboxPorcentaje">
                         Utilizar porcentaje
                       </label>
                     </div>
                   </div>
                 </div>
-                
+
                 <!-- Entrada Porcentaje -->
                 <div class="col-md-6">
                   <div class="input-group">
@@ -167,7 +167,7 @@
           <div class="form-group">
             <div class="panel">Subir Imagen</div>
             <input type="file" class="nuevaImagen" name="nuevaImagen">
-            <p class="help-block">Peso máximo de la foto 200MB</p>
+            <p class="help-block">Peso máximo de la foto 2MB</p>
             <img class="img-thumbnail previsualizar" src="public/img/products/default/anonymous.png" alt="" width="100px">
           </div>
 
@@ -255,8 +255,8 @@
                 <div class="col-md-6">
                   <div class="form-group">
                     <div class="icheck-primary d-inline">
-                      <input type="checkbox" class="porcentaje" id="checkboxPorcentaje" checked>
-                      <label for="checkboxPorcentaje">
+                      <input type="checkbox" class="porcentaje" id="editarCheckboxPorcentaje" checked>
+                      <label for="editarCheckboxPorcentaje">
                         Utilizar porcentaje
                       </label>
                     </div>
