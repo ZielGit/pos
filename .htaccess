@@ -3,3 +3,8 @@ Options All -Indexes
 RewriteEngine On
 
 RewriteRule ^([-a-zA-Z0-9]+)$ index.php?ruta=$1
+
+# Bloquear acceso web a archivos .env
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
