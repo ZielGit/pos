@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . "/config/bootstrap.php";
+
 require_once "controllers/LayoutController.php";
 require_once "controllers/UserController.php";
 require_once "controllers/CategoryController.php";
