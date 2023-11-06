@@ -5,6 +5,7 @@
         "maximebf/debugbar": "^1.19"
     },
     "require": {
-        "tecnickcom/tcpdf": "6.4.4"
+        "tecnickcom/tcpdf": "6.4.4",
+        "vlucas/phpdotenv": "5.5.0"
     }
 }
