@@ -39,7 +39,6 @@ class SaleController{
 			$valor1a = array_sum($totalProductosComprados) + $traerCliente["compras"];
 			$comprasCliente = Client::ActualizarCliente($tablaClientes, $item1a, $valor1a, $valor);
 			$item1b = "ultima_compra";
-			date_default_timezone_set('America/Lima');
 			$fecha = date('Y-m-d');
 			$hora = date('H:i:s');
 			$valor1b = $fecha.' '.$hora;
@@ -141,7 +140,6 @@ class SaleController{
 				$valor1a_2 = array_sum($totalProductosComprados_2) + $traerCliente_2["compras"];
 				$comprasCliente_2 = Client::ActualizarCliente($tablaClientes_2, $item1a_2, $valor1a_2, $valor_2);
 				$item1b_2 = "ultima_compra";
-				date_default_timezone_set('America/Lima');
 				$fecha = date('Y-m-d');
 				$hora = date('H:i:s');
 				$valor1b_2 = $fecha.' '.$hora;

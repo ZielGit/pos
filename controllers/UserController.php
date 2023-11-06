@@ -24,7 +24,6 @@ class UserController{
                         $_SESSION["perfil"] = $respuesta["perfil"];
 
                         // Registrar fecha para el ultimo login
-                        date_default_timezone_set('America/Lima');
                         $fecha = date('Y-m-d');
                         $hora = date('H:i:s');
                         $fechaActual = $fecha.' '.$hora;
