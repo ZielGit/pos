@@ -2,23 +2,23 @@
 
 session_start();
 
-require 'vendor/autoload.php';
-
 use DebugBar\StandardDebugBar;
 
-$debugbar = new StandardDebugBar();
-$debugbarRenderer = $debugbar->getJavascriptRenderer();
-
-$debugbar["messages"]->addMessage("hello world!");
+// Debugbar: solo si está habilitado en .env y el paquete (dependencia dev) está instalado
+$debugbarRenderer = null;
+if (env("DEBUGBAR_ENABLED", false) && class_exists(StandardDebugBar::class)) {
+	$debugbar = new StandardDebugBar();
+	$debugbarRenderer = $debugbar->getJavascriptRenderer("vendor/maximebf/debugbar/src/DebugBar/Resources");
+}
 
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>Point of Sale</title>
+		<title><?php echo htmlspecialchars(env("APP_NAME", "Point of Sale")); ?></title>
 
 		<link rel="icon" href="public/adminlte/dist/img/AdminLTELogo.png">
 
@@ -35,17 +35,17 @@ $debugbar["messages"]->addMessage("hello world!");
 		<link rel="stylesheet" href="public/adminlte/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
 		<link rel="stylesheet" href="public/adminlte/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
 		<!-- Select2 -->
-		<link rel="stylesheet" href="../node_modules/select2/dist/css/select2.min.css">
+		<link rel="stylesheet" href="node_modules/select2/dist/css/select2.min.css">
 		<!-- Theme style -->
 		<link rel="stylesheet" href="public/adminlte/dist/css/adminlte.css">
 
 		<!-- Plugins -->
 		<!-- jQuery -->
-		<script src="../node_modules/jquery/dist/jquery.min.js"></script>
+		<script src="node_modules/jquery/dist/jquery.min.js"></script>
 		<!-- Bootstrap 4 -->
 		<script src="public/adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 		<!-- Select2 -->
-		<script src="../node_modules/select2/dist/js/select2.min.js"></script>
+		<script src="node_modules/select2/dist/js/select2.min.js"></script>
 		<!-- InputMask -->
 		<script src="public/adminlte/plugins/moment/moment.min.js"></script>
 		<script src="public/adminlte/plugins/inputmask/jquery.inputmask.min.js"></script>
@@ -75,7 +75,7 @@ $debugbar["messages"]->addMessage("hello world!");
 		<!-- JsBarcode 3.11.5 -->
 		<script src="node_modules/jsbarcode/dist/JsBarcode.all.min.js"></script>
 
-		<?php echo $debugbarRenderer->renderHead() ?>
+		<?php if ($debugbarRenderer) echo $debugbarRenderer->renderHead(); ?>
 	</head>
 	<body class="hold-transition sidebar-mini">
 		<?php
@@ -156,6 +156,6 @@ $debugbar["messages"]->addMessage("hello world!");
 			});
 		</script>
 
-		<?php echo $debugbarRenderer->render() ?>
+		<?php if ($debugbarRenderer) echo $debugbarRenderer->render(); ?>
 	</body>
 </html>
