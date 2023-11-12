@@ -47,7 +47,7 @@ class ProductController{
 						imagepng($destino, $ruta);
                     }
                 } else {
-                    $ruta = "public/img/products/default/anonymous.png"; 
+                    $ruta = "public/images/anonymous.png";
                 }
                 
                 $tabla = "productos";
@@ -106,7 +106,7 @@ class ProductController{
                     // Crear el directorio
                     $directorio = "public/img/products/".$_POST["editarCodigo"];
                     // Verificamos si la imagen existe en la bd
-                    if (!empty($_POST["imagenActual"]) && $_POST["imagenActual"] != "public/img/products/default/anonymous.png") {
+                    if (!empty($_POST["imagenActual"]) && $_POST["imagenActual"] != "public/images/anonymous.png") {
                         unlink($_POST["imagenActual"]);
                     } else {
                         mkdir($directorio, 0755);
@@ -177,7 +177,7 @@ class ProductController{
         if(isset($_GET["idProducto"])){
             $tabla ="productos";
 			$datos = $_GET["idProducto"];
-            if($_GET["imagen"] != "" && $_GET["imagen"] != "public/img/products/default/anonymous.png"){
+            if($_GET["imagen"] != "" && $_GET["imagen"] != "public/images/anonymous.png"){
 				unlink($_GET["imagen"]);
 				rmdir('public/img/products/'.$_GET["codigo"]);
 			}
